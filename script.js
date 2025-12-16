@@ -78,7 +78,7 @@ function scaleCanvas(pct=2) {
 }
 
 document.getElementById('file').addEventListener('change', evt => {
-  evt.target.files.forEach(f => {
+  Array.from(evt.target.files).forEach(f => {
     if (!f.type.match('image.*')) { return }
     let reader = new FileReader()
     reader.onload = e => { APP.source.src = e.target.result }
